@@ -1,9 +1,41 @@
 # NotchDeck
 
 A native macOS "Dynamic Island" for the MacBook notch — Swift 5.9+, SwiftUI +
-AppKit, macOS 14+. Built in phases; **Phase 1 (this release) is the
-notch-merging panel with collapsed / live / expanded states, spring morph
-animation, and hover/click behavior. Tab contents are placeholders.**
+AppKit, macOS 14+. Menu-bar-only app with a notch-merging panel (collapsed /
+live / expanded states, spring morph, hover + swipe pages), Liquid Glass UI,
+and tabs for Now Playing, Shelf, Timer, System Stats, Calendar, Color Picker,
+and Clipboard history — plus a lock-screen-style Now Playing overlay with
+lyrics and an optional interactive desktop wallpaper.
+
+## Download
+
+Grab the signed app from the [v0.1.0 release](../../releases/tag/v0.1.0)
+(`NotchDeck-0.1.0.dmg` or `.zip`, checksums in `SHA256SUMS.txt`), drag it to
+Applications, and launch it. First-run prompts for Calendar/Automation appear
+lazily, only when you use those features. To build from source instead, see
+[Build & run](#build--run) below.
+
+## Screenshots
+
+| Home (Now Playing) | System Stats |
+|---|---|
+| ![Home](docs/screenshots/home.jpg) | ![Stats](docs/screenshots/stats.jpg) |
+
+| Timer | Shelf |
+|---|---|
+| ![Timer](docs/screenshots/timer.jpg) | ![Shelf](docs/screenshots/shelf.jpg) |
+
+| Calendar | Color Picker |
+|---|---|
+| ![Calendar](docs/screenshots/calendar.jpg) | ![Color](docs/screenshots/color.jpg) |
+
+| Clipboard | Now Playing overlay |
+|---|---|
+| ![Clipboard](docs/screenshots/clipboard.jpg) | ![Overlay](docs/screenshots/overlay.jpg) |
+
+| Interactive wallpaper |
+|---|
+| ![Interactive wallpaper](docs/screenshots/wallpaper.jpg) |
 
 ## File tree
 

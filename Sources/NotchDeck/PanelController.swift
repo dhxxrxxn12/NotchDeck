@@ -267,10 +267,12 @@ final class PanelController {
     func syncFrame(animated: Bool) {
         let screen = targetScreen()
         geometry = detectNotch(on: screen)
-        // The Automation-denied row needs ~28pt more height on Home so it
-        // never clips against the panel's bottom corners.
+        // Dynamic expanded height: denied row on Home (+28) and the Timer
+        // tab's controls/presets (+44) would otherwise clip at 180pt.
         if mediaManager.deniedSource != nil && viewModel.selectedTab == .home {
             geometry.expandedSize.height = 208
+        } else if viewModel.selectedTab == .timer {
+            geometry.expandedSize.height = 224
         }
         let target = geometry.frame(for: viewModel.state, in: screen.frame)
 

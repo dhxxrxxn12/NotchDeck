@@ -18,6 +18,9 @@ rm -rf "$APP_DIR"
 mkdir -p "$CONTENTS/MacOS" "$CONTENTS/Resources"
 cp "$BIN_DIR/$APP_NAME" "$CONTENTS/MacOS/$APP_NAME"
 cp "$ROOT/NotchDeck-Info.plist" "$CONTENTS/Info.plist"
+if [ -f "$ROOT/NotchDeck.icns" ]; then
+  cp "$ROOT/NotchDeck.icns" "$CONTENTS/Resources/NotchDeck.icns"
+fi
 # Drop the SwiftPM module folders' stray files if any came along; Info.plist is enough.
 
 echo "==> selecting signing identity"

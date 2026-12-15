@@ -42,7 +42,7 @@ struct TimerView: View {
     // MARK: - Controls
 
     private var controlsSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .top, spacing: 10) {
                 stepperUnit(title: "Hours", value: $timer.hours, range: 0...99)
                 colon
@@ -54,13 +54,13 @@ struct TimerView: View {
             .allowsHitTesting(timer.state != .running)
 
             if timer.state == .running || timer.state == .paused || timer.state == .finished {
-                VStack(alignment: .leading, spacing: 4) {
+                HStack(spacing: 10) {
                     Text(TimerManager.formatClock(timer.remaining))
-                        .font(.system(size: 26, weight: .semibold, design: .monospaced))
+                        .font(.system(size: 21, weight: .semibold, design: .monospaced))
                         .foregroundStyle(.white)
                     ProgressView(value: timer.progress)
                         .tint(timer.state == .finished ? .green : .orange)
-                    Text(timer.state == .finished ? "Finished — press Start to run again"
+                    Text(timer.state == .finished ? "Finished"
                          : timer.state == .paused ? "Paused" : "Running")
                         .font(.system(size: 10.5))
                         .foregroundStyle(Color.white.opacity(0.55))
@@ -130,7 +130,7 @@ struct TimerView: View {
     private func stepperUnit(title: String, value: Binding<Int>, range: ClosedRange<Int>) -> some View {
         VStack(spacing: 2) {
             Text("\(value.wrappedValue)")
-                .font(.system(size: 27, weight: .semibold, design: .monospaced))
+                .font(.system(size: 22, weight: .semibold, design: .monospaced))
                 .foregroundStyle(.white)
                 .frame(minWidth: 52)
             Stepper("", value: value, in: range)

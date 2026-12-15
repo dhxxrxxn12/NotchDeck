@@ -50,6 +50,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
             viewModel.selectedTab = .stats
             viewModel.expand()
         }
+        // Debug aid: NOTCHDECK_DEMO_TAB=<TabName> launches expanded on that tab.
+        if let raw = ProcessInfo.processInfo.environment["NOTCHDECK_DEMO_TAB"],
+           let tab = Phase1Tab(rawValue: raw) {
+            viewModel.selectedTab = tab
+            viewModel.expand()
+        }
         if ProcessInfo.processInfo.environment["NOTCHDECK_DEMO_OVERLAY"] != nil {
             overlayController.show()
         }
@@ -106,6 +112,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
                 self.clipboardManager.setPollingEnabled(
                     self.viewModel.state == .expanded && self.viewModel.selectedTab == .clipboard
                 )
+                self.panelController?.syncFrame(animated: true) // per-tab dynamic height (Timer / denied row)
                 self.observePanelForStats()
             }
         }
