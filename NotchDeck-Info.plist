@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Menu-bar-only app: no Dock icon. (The SwiftPM executable achieves the
+	     same at runtime via NSApp.setActivationPolicy(.accessory); keep this
+	     key when wrapping the target in an Xcode app bundle.) -->
+	<key>LSUIElement</key>
+	<true/>
+	<key>CFBundleName</key>
+	<string>NotchDeck</string>
+	<key>CFBundleDisplayName</key>
+	<string>NotchDeck</string>
+	<key>CFBundleExecutable</key>
+	<string>NotchDeck</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.dharunm.notchdeck</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<!-- Later phases: -->
+	<key>NSAppleEventsUsageDescription</key>
+	<string>NotchDeck reads the current track from Apple Music or Spotify to show Now Playing in the notch.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>NotchDeck shows your upcoming events in the notch calendar.</string>
+	<key>NSRemindersUsageDescription</key>
+	<string>NotchDeck can show reminders alongside your calendar.</string>
+</dict>
+</plist>
